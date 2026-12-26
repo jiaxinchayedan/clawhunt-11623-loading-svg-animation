@@ -1,0 +1,13 @@
+stage,label,attempt,ms
+lookup,检索,1,580
+lookup,检索,2,650
+lookup,检索,3,720
+transfer,传输,1,1360
+transfer,传输,2,1470
+transfer,传输,3,1420
+decompress,解压,1,1030
+decompress,解压,2,1070
+decompress,解压,3,1060
+stitch,拼接,1,2330
+stitch,拼接,2,2370
+stitch,拼接,3,2230

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地图瓦片加载进度 · 加载动画 · Visual Coding SVG 与动画 · 中等</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="panel" id="panel" data-state="playing">
+  <div class="ring-block">
+    <svg id="ring" width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="瓦片加载进度环形">
+      <circle id="ring-track" cx="110" cy="110" r="78"/>
+      <g id="ring-rot" transform="rotate(0 110 110)">
+        <circle id="ring-arc" cx="110" cy="110" r="78" transform="rotate(-90 110 110)" stroke-dasharray="0 490.09"/>
+      </g>
+      <text id="ring-pct" x="110" y="118" text-anchor="middle">0%</text>
+      <text id="ring-stage" x="110" y="142" text-anchor="middle">检索</text>
+    </svg>
+  </div>
+  <div class="info">
+    <div class="topline">
+      <p class="eyebrow">LOADING · 瓦片加载</p>
+      <div class="status">
+        <span id="chip" class="chip" role="status">播放中</span>
+        <span id="clock">0.00 s / 5.46 s</span>
+        <span id="now">当前：检索</span>
+      </div>
+    </div>
+    <h1>地图瓦片加载进度</h1>
+    <p class="lede">四段耗时取三次采样的中位数，环形与阶段条由同一条时间轴驱动。</p>
+    <div class="bar-wrap" id="bar-wrap">
+      <svg id="bar" width="600" height="66" viewBox="0 0 600 66" role="group" aria-label="阶段条"></svg>
+      <div id="tip" class="tip" role="tooltip" hidden>
+        <p class="tip-title"><span id="tip-name">检索</span><span id="tip-ms">中位耗时 650 ms</span></p>
+        <p id="tip-samples" class="tip-sub">三次采样 580 / 650 / 720 ms</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="btn-play" class="btn" type="button" aria-pressed="true">播放</button>
+      <button id="btn-pause" class="btn" type="button" aria-pressed="false">暂停</button>
+      <span class="hint">悬停阶段段可看阶段名与耗时</span>
+    </div>
+  </div>
+</main>
+<script src="src/ringloader.js"></script>
+<script src="src/stagebar.js"></script>
+<script src="src/pauseframe.js"></script>
+</body>
+</html>
